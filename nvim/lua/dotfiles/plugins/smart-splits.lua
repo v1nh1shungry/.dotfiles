@@ -1,6 +1,11 @@
 return {
   {
-    "mrjones2014/smart-splits.nvim",
+    "smart-splits-nvim/smart-splits.nvim",
+    dependencies = {
+      "smart-splits-nvim/backend-tmux",
+      main = "smart-splits-backend-tmux",
+      name = "smart-splits-backend-tmux",
+    },
     event = "VeryLazy",
     keys = {
       { "<M-h>", function() require("smart-splits").move_cursor_left() end, desc = "Left Window", mode = { "n", "t" } },
@@ -21,6 +26,11 @@ return {
       { "<M-Right>", function() require("smart-splits").resize_right() end, desc = "Shift Right" },
       { "<M-Down>", function() require("smart-splits").resize_down() end, desc = "Shift Down" },
       { "<M-Up>", function() require("smart-splits").resize_up() end, desc = "Shift Up" },
+    },
+    opts = {
+      mux = {
+        backend = "smart-splits-backend-tmux",
+      },
     },
   },
 }

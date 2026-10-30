@@ -5,9 +5,7 @@ input {
 
     touchpad {
         tap
-        dwt
         natural-scroll
-        disabled-on-external-mouse
     }
 
     focus-follows-mouse max-scroll-amount="0%"

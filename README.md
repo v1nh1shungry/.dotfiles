@@ -29,7 +29,7 @@
 * [opencode](https://opencode.ai/)
 * [ripgrep](https://github.com/BurntSushi/ripgrep)
 * [starship](https://github.com/starship/starship)
-* [tldr](https://github.com/dbrgn/tealdeer)
+* [tealdeer](https://github.com/dbrgn/tealdeer)
 * [tmux](https://github.com/tmux/tmux)
     * [tpm](https://github.com/tmux-plugins/tpm)
 * [uv](https://github.com/astral-sh/uv)

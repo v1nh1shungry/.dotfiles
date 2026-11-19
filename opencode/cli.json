@@ -8,7 +8,8 @@
   "session": {
     "image_preview": true,
     "scrollbar": true,
-    "thinking": "show"
+    "thinking": "show",
+    "verbosity": "medium"
   },
   "theme": {
     "name": "tokyonight"

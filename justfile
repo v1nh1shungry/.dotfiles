@@ -6,6 +6,10 @@ theme := "tokyonight_moon"
 _check-theme:
     test -d {{ data_directory() }}/nvim/lazy/tokyonight.nvim/extras
 
+antigravity:
+    mkdir -p {{ home_directory() }}/.gemini/antigravity-cli
+    ln -sf {{ justfile_directory() }}/antigravity/settings.json {{ home_directory() }}/.gemini/antigravity-cli
+
 bat: _check-theme
     mkdir -p {{ config_directory() }}/bat/themes
     ln -sf {{ justfile_directory() }}/bat/config {{ config_directory() }}/bat
@@ -34,9 +38,6 @@ fish:
 
 fontconfig:
     ln -sf {{ justfile_directory() }}/fontconfig {{ config_directory() }}
-
-gdb:
-    curl -L -o ~/.gdbinit https://github.com/cyrus-and/gdb-dashboard/raw/master/.gdbinit
 
 git: _check-theme
     ln -sf {{ justfile_directory() }}/git/.gitconfig {{ home_directory() }}

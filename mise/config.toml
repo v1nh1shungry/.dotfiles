@@ -1,7 +1,7 @@
 [tools]
+antigravity-cli = "latest"
 bat = "latest"
 btop = "latest"
-delta = "latest"
 eza = "latest"
 fd = "latest"
 fzf = "latest"

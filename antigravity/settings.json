@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "altScreenMode": "always",
+  "colorScheme": "tokyo night",
+  "model": "Orchestrator (Neon)",
+  "notifications": true,
+  "showFeedbackSurvey": false
+}

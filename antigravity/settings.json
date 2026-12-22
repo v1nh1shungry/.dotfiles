@@ -2,7 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
   "altScreenMode": "always",
   "colorScheme": "tokyo night",
-  "model": "Orchestrator (Neon)",
+  "model": "Gemini Neon (High)",
   "notifications": true,
-  "showFeedbackSurvey": false
+  "showFeedbackSurvey": false,
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ]
 }

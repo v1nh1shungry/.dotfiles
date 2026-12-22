@@ -4,10 +4,12 @@
 
 ## Requirements
 
+* [Antigravity](https://antigravity.google/product/antigravity-2/)
 * [Brave Origin](https://brave.com/origin/)
 * [Neovim](https://github.com/neovim/neovim)
 * [SPlayer Next](https://github.com/SPlayer-Dev/SPlayer-Next)
 * [WeChat](https://weixin.qq.com/)
+* [antigravity-cli](https://antigravity.google/product/antigravity-cli/)
 * [bat](https://github.com/sharkdp/bat)
 * [btop](https://github.com/aristocratos/btop)
 * [cargo](https://www.rust-lang.org/)

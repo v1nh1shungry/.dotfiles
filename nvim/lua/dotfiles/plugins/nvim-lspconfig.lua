@@ -14,14 +14,14 @@ return {
       end
 
       Dotfiles.lsp.on_attach(function(client, buffer)
-        local map = Dotfiles.map_with({ buffer = buffer })
+        local map = Dotfiles.map_with({ buf = buffer })
         if opts[client.name] and type(opts[client.name].keys) == "table" then
           for _, key in ipairs(opts[client.name].keys) do
             map(key)
           end
         end
 
-        if client:supports_method("textDocument/inlayHint") then
+        if client:supports_method("textDocument/inlayHint", buffer) then
           vim.lsp.inlay_hint.enable(true, { bufnr = buffer })
         end
 
@@ -52,28 +52,27 @@ return {
       })
 
       local mr = require("mason-registry")
-      for name, settings in pairs(opts) do
-        local version = nil
-        if type(settings.mason) == "string" then
-          name = settings.mason
-        elseif type(settings.mason) == "table" then
-          name = settings.mason[1] and settings.mason[1] or name
-          version = settings.mason.version
-        end
+      mr.refresh(function()
+        for name, settings in pairs(opts) do
+          local version = nil
+          if type(settings.mason) == "string" then
+            name = settings.mason
+          elseif type(settings.mason) == "table" then
+            name = settings.mason[1] and settings.mason[1] or name
+            version = settings.mason.version
+          end
 
-        local p = mr.get_package(name)
-        if not p:is_installed() then
-          Snacks.notify("Installing package " .. p.name)
-          p:install({ version = version })
+          if mr.has_package(name) then
+            local p = mr.get_package(name)
+            if not p:is_installed() then
+              Snacks.notify("Installing package " .. p.name)
+              p:install({ version = version })
+            end
+          end
         end
-      end
+      end)
 
       vim.lsp.enable(vim.tbl_keys(opts))
-
-      vim.api.nvim_create_user_command("LspLog", function()
-        vim.cmd("tabnew " .. log_path)
-        vim.cmd("$")
-      end, { desc = "Opens Nvim LSP client log." })
     end,
     dependencies = "mason-org/mason.nvim",
     event = "VeryLazy",

@@ -3,7 +3,7 @@ local M = {}
 
 local ts_group = Dotfiles.augroup("utils.treesitter.on-available")
 
----@param callback fun(buffer: integer)
+---@param callback fun(buffer: integer, win: integer)
 function M.on_available(callback)
   vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
@@ -16,9 +16,9 @@ function M.on_available(callback)
       end
       -- }}}
 
-      callback(args.buf)
+      callback(args.buf, args.win)
     end,
-    desc = "Excute callback when tree-sitter is available for a filetype",
+    desc = "Execute callback when tree-sitter is available for a filetype",
     group = ts_group,
   })
 end

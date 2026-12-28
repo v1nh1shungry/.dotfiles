@@ -1,33 +1,28 @@
--- FIXME: automatically installing is broken due to plugins' resolving order.
 return {
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
-    cmd = {
-      "TSInstall",
-      "TSInstallFromGrammar",
-      "TSUninstall",
-      "TSUpdate",
-    },
     config = function(_, opts)
-      require("nvim-treesitter").install(opts.ensure_installed)
+      vim.api.nvim_create_autocmd("User", {
+        callback = function() require("nvim-treesitter").install(opts.ensure_installed) end,
+        desc = "Install configured tree-sitter parsers",
+        group = Dotfiles.augroup("plugins.nvim-treesitter.install"),
+        once = true,
+        pattern = "VeryLazy",
+      })
 
-      Dotfiles.treesitter.on_available(function(buf)
+      Dotfiles.treesitter.on_available(function(buf, win)
         vim.treesitter.start(buf)
 
         vim.bo[buf].indentexpr = require("nvim-treesitter").indentexpr
 
-        vim.wo.foldexpr = vim.treesitter.foldexpr
-        vim.wo.foldmethod = "expr"
+        if win and vim.api.nvim_win_is_valid(win) then
+          vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
+          vim.wo[win][0].foldmethod = "expr"
+        end
       end)
     end,
-    event = "LazyFile",
-    dependencies = {
-      "mason-org/mason.nvim",
-      opts = {
-        ensure_installed = { "tree-sitter-cli" },
-      },
-    },
+    lazy = false,
     opts = {
       ensure_installed = {
         "bash",
@@ -62,6 +57,11 @@ return {
         "yaml",
       },
     },
-    opts_extend = { "ensure_installed" },
+  },
+  {
+    "mason-org/mason.nvim",
+    opts = {
+      ensure_installed = { "tree-sitter-cli" },
+    },
   },
 }

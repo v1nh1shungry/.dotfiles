@@ -31,6 +31,8 @@ vim.api.nvim_create_autocmd("FileType", {
 require("lazy").setup(
   vim.list_extend(
     {
+      -- NOTE: Declare `opts_extend` first so `ensure_installed` from all plugin specs is merged properly.
+      { "nvim-treesitter/nvim-treesitter", opts_extend = { "ensure_installed" } },
       { import = "dotfiles.plugins" },
     },
     vim
@@ -68,9 +70,8 @@ require("lazy").setup(
           "shada",
           "spellfile",
           "tarPlugin",
-          "tohtml",
           "tutor",
-          "zipPlugin",
+          "zip",
         },
       },
     },

@@ -1,10 +1,7 @@
 return {
   {
     "rachartier/tiny-code-action.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "folke/snacks.nvim",
-    },
+    dependencies = "folke/snacks.nvim",
     init = function()
       Dotfiles.lsp.register_mappings({
         ["textDocument/codeAction"] = {

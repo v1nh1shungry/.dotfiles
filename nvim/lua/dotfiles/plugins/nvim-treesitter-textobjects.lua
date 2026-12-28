@@ -4,10 +4,6 @@ return {
     branch = "main",
     config = function(_, opts)
       Dotfiles.treesitter.on_available(function(buf)
-        if not pcall(vim.treesitter.get_parser) then
-          return
-        end
-
         for direction, actions in pairs(opts.move) do
           local desc_prefix = direction:gsub("_", " ") .. " "
           desc_prefix = desc_prefix:sub(1, 1):upper() .. desc_prefix:sub(2)
@@ -21,7 +17,7 @@ return {
                   require("nvim-treesitter-textobjects.move")[direction](textobject, "textobjects")
                 end
               end,
-              buffer = buf,
+              buf = buf,
               desc = desc_prefix .. textobject,
               mode = { "n", "x", "o" },
             })
@@ -31,6 +27,7 @@ return {
     end,
     dependencies = "nvim-treesitter/nvim-treesitter",
     event = "LazyFile",
+    init = function() vim.g.no_plugin_maps = true end,
     opts = {
       move = {
         goto_next_start = {

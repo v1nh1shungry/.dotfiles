@@ -30,9 +30,9 @@ end
 ---@param mappings table<vim.lsp.protocol.Method.ClientToServer, dotfiles.utils.map.Opts|dotfiles.utils.map.Opts[]>
 function M.register_mappings(mappings)
   M.on_attach(function(client, buffer)
-    local map = Dotfiles.map_with({ buffer = buffer })
+    local map = Dotfiles.map_with({ buf = buffer })
     for method, keys in pairs(mappings) do
-      if client:supports_method(method) then
+      if client:supports_method(method, buffer) then
         if type(keys[1]) == "string" then
           map(keys --[[@as dotfiles.utils.map.Opts]])
         else

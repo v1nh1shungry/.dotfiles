@@ -28,7 +28,7 @@ vim.opt.pumheight = 10
 vim.opt.relativenumber = true
 vim.opt.ruler = false
 vim.opt.scrolloff = 5
-vim.opt.shell = "/bin/fish"
+vim.opt.shell = "/bin/sh"
 vim.opt.shiftround = true
 vim.opt.shiftwidth = 2
 vim.opt.shortmess:append("CWc")

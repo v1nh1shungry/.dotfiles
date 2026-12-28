@@ -62,11 +62,11 @@ return {
         { "d", desc = "digit(s)" },
         { "f", desc = "function" },
         { "g", desc = "entire file" },
-        { "i", desc = "indent" },
         { "o", desc = "block, conditional, loop" },
         { "q", desc = "quote `\"'" },
         { "t", desc = "tag" },
         { "u", desc = "use/call function & method" },
+        { "w", desc = "subword" },
         { "{", desc = "balanced {" },
         { "}", desc = "balanced } including white-space" },
       }

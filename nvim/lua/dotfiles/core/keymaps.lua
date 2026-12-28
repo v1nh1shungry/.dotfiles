@@ -5,34 +5,27 @@ vim.g.maplocalleader = "\\"
 
 -- https://github.com/nvim-mini/mini.operators {{{
 do
-  ---@param mapping { [1]: string, mode?: string|string[] }
-  local function remove_lsp_mapping(mapping)
-    mapping.mode = mapping.mode or { "n" }
-
-    if type(mapping.mode) == "string" then
-      mapping.mode = {
-        mapping.mode --[[@as string]],
-      }
-    end
-
-    for _, m in
-      ipairs(mapping.mode --[=[@as string[]]=])
-    do
-      local map_desc = vim.fn.maparg(mapping[1], m, false, true).desc
-      if map_desc and string.find(map_desc, "vim%.lsp") then
-        vim.keymap.del(m, mapping[1])
+  ---@param lhs string[]
+  ---@param mode? string|string[]
+  local function remove_lsp_mappings(lhs, mode)
+    local modes = type(mode) == "table" and mode or { mode or "n" }
+    ---@cast modes string[]
+    for _, m in ipairs(modes) do
+      local to_del = vim
+        .iter(lhs)
+        :filter(function(key)
+          local map_desc = vim.fn.maparg(key, m, false, true).desc
+          return map_desc and string.find(map_desc, "vim%.lsp") ~= nil
+        end)
+        :totable()
+      if #to_del > 0 then
+        vim.keymap.del(m, to_del)
       end
     end
   end
 
-  remove_lsp_mapping({ "grn" })
-  remove_lsp_mapping({ "grr" })
-  remove_lsp_mapping({ "gra", mode = { "n", "x" } })
-  remove_lsp_mapping({ "gri" })
-  remove_lsp_mapping({ "grt" })
-  remove_lsp_mapping({ "gO" })
-  remove_lsp_mapping({ "<C-s>", mode = "i" })
-  remove_lsp_mapping({ "grx" })
+  remove_lsp_mappings({ "grn", "grr", "gri", "grt", "grx", "gO" })
+  remove_lsp_mappings({ "gra" }, { "n", "x" })
 end
 -- }}}
 
@@ -119,8 +112,9 @@ do
   local function goto_diagnostic(severity, next, ending)
     return function()
       vim.diagnostic.jump({
-        count = (next and 1 or -1) * (ending and math.huge or vim.v.count1) --[[@as integer]],
+        count = (next and 1 or -1) * (ending and vim._maxint or vim.v.count1),
         severity = vim.diagnostic.severity[severity],
+        wrap = not ending,
       })
     end
   end
@@ -143,12 +137,16 @@ map({ "<BS>", "<C-o>s", mode = "s" })
 map({
   "dm",
   function()
-    local input = vim.npcall(string.char, vim.fn.getchar())
-    if not input or not input:match("%a") then
+    local input = vim.fn.getcharstr()
+    if not input:match("^%a$") then
       Snacks.notify.error("Invalid mark: operation cancelled")
       return
     end
-    pcall(vim.cmd.delmark, input)
+    if input:match("^%u$") then
+      vim.api.nvim_del_mark(input)
+    else
+      vim.api.nvim_buf_del_mark(0, input)
+    end
     vim.cmd("redraw!")
   end,
   desc = "Delete Mark",
@@ -159,8 +157,9 @@ map({
     local cur_ln = vim.api.nvim_win_get_cursor(0)
 
     for _, mark in ipairs(vim.fn.getmarklist(vim.api.nvim_get_current_buf())) do
-      if cur_ln[1] == mark.pos[2] then
-        vim.cmd("delmark " .. mark.mark:sub(2, 2))
+      local name = mark.mark:sub(2, 2)
+      if cur_ln[1] == mark.pos[2] and name:match("^%l$") then
+        vim.api.nvim_buf_del_mark(0, name)
       end
     end
 

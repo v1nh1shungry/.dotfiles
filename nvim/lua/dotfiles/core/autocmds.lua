@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
       return
     end
 
-    vim.fs.mkdir(vim.fn.fnamemodify(vim.uv.fs_realpath(event.match) or event.match, ":p:h"), { parents = true })
+    vim.fs.mkdir(vim.fs.dirname(vim.uv.fs_realpath(event.match) or vim.fs.abspath(event.match)), { parents = true })
   end,
   desc = "Create directory if it doesn't exist",
   group = Dotfiles.augroup("core.autocmds.create-dir"),
@@ -40,7 +40,7 @@ do
 
       local ret = vim.fn.maparg("q", "n", false, true)
       if ret.buffer ~= 1 then
-        Dotfiles.map({ "q", "<Cmd>close<CR>", buffer = true, desc = ":close" })
+        Dotfiles.map({ "q", "<Cmd>close<CR>", buf = 0, desc = ":close" })
       end
     end
   end
@@ -100,8 +100,10 @@ if not vim.env.MAN_PN then
     vim.api.nvim_create_autocmd({ "VimEnter", "InsertLeave", "CmdlineLeave", "TermLeave" }, {
       callback = function()
         vim.system({ fcitx_cmd }, { text = true }, function(out)
-          assert(out.code == 0)
-          previous_im = vim.trim(assert(out.stdout))
+          if out.code ~= 0 or not out.stdout then
+            return
+          end
+          previous_im = vim.trim(out.stdout)
           activate_im(false)
         end)
       end,
@@ -120,7 +122,7 @@ do
     callback = function()
       local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
       if normal.bg then
-        io.write(string.format("\027]11;#%06x\027\\", normal.bg))
+        vim.api.nvim_ui_send(string.format("\027]11;#%06x\027\\", normal.bg))
       end
     end,
     desc = "Sync terminal's background color",
@@ -128,7 +130,7 @@ do
   })
 
   vim.api.nvim_create_autocmd("UILeave", {
-    callback = function() io.write("\027]111\027\\") end,
+    callback = function() vim.api.nvim_ui_send("\027]111\027\\") end,
     desc = "Restore terminal's background color",
     group = augroup,
   })

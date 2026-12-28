@@ -1,7 +1,9 @@
 return {
   {
     "stevearc/conform.nvim",
-    init = function() vim.o.formatexpr = require("conform").formatexpr end,
+    init = function()
+      vim.o.formatexpr = function(...) return require("conform").formatexpr(...) end
+    end,
     dependencies = {
       "mason-org/mason.nvim",
       opts = {

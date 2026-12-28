@@ -134,10 +134,10 @@ return {
 
       Dotfiles.lsp.on_supports_method(
         "textDocument/inlayHint",
-        function(_, buffer) Snacks.toggle.inlay_hints():map("<leader>uh", { buffer = buffer }) end
+        function(_, buffer) Snacks.toggle.inlay_hints():map("<leader>uh", { buf = buffer }) end
       )
 
-      Dotfiles.treesitter.on_available(function(buf) Snacks.toggle.treesitter():map("<Leader>uT", { buffer = buf }) end)
+      Dotfiles.treesitter.on_available(function(buf) Snacks.toggle.treesitter():map("<Leader>uT", { buf = buf }) end)
     end,
     lazy = false,
     keys = {
@@ -227,6 +227,9 @@ return {
           open = true,
           git_hl = true,
         },
+      },
+      terminal = {
+        shell = "/bin/fish",
       },
       words = {
         enabled = true,

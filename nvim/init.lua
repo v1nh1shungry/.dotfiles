@@ -49,14 +49,23 @@ require("dotfiles.core.options")
 require("dotfiles.core.lazy")
 
 -- Clean loader cache for files that no longer exist.
-local luac_path = vim.fs.joinpath(vim.fn.stdpath("cache"), "luac")
-for name, type in vim.fs.dir(luac_path) do
-  if type == "file" then
-    if not vim.uv.fs_stat(vim.uri.decode(name):sub(1, -2)) then
-      vim.fs.rm(vim.fs.joinpath(luac_path, name))
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  callback = function()
+    local luac_path = vim.fs.joinpath(vim.fn.stdpath("cache"), "luac")
+    if not vim.uv.fs_stat(luac_path) then
+      return
     end
-  end
-end
+    for name, type in vim.fs.dir(luac_path) do
+      if type == "file" then
+        if not vim.uv.fs_stat(vim.uri.decode(name):sub(1, -2)) then
+          vim.fs.rm(vim.fs.joinpath(luac_path, name))
+        end
+      end
+    end
+  end,
+  desc = "Clean stale loader cache",
+  group = Dotfiles.augroup("init.clean-luac"),
+})
 
 vim.diagnostic.config({
   severity_sort = true,

@@ -60,7 +60,7 @@ return {
               show_hidden = not show_hidden
               MiniFiles.refresh({ content = { filter = show_hidden and filter_show or filter_hide } })
             end,
-          }):map("g.", { buffer = args.data.buf_id })
+          }):map("g.", { buf = args.data.buf_id })
         end,
         desc = "Setup keymappings for mini.files",
         group = AUGROUP,
